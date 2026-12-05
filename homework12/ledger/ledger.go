@@ -1,4 +1,4 @@
-// Пакет ledger — единственная точка, которую импортирует Gateway.
+// Пакет ledger собирает сервис учёта для gRPC-сервера.
 // Репозитории и драйвер базы остаются внутри модуля.
 package ledger
 
@@ -10,7 +10,7 @@ import (
 	"ledger/internal/service"
 )
 
-// Transaction, Budget и ReportRow доступны Gateway для преобразования DTO.
+// Transaction, Budget и ReportRow — публичные имена доменных типов.
 type (
 	Transaction        = domain.Transaction
 	Budget             = domain.Budget

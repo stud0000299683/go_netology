@@ -30,6 +30,8 @@ type bulkResult struct {
 	err   error
 }
 
+// handleBulkTransactions принимает массив расходов.
+// Отдельного RPC для пакета нет: каждый элемент уходит в AddTransaction.
 func (a *API) handleBulkTransactions(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")

@@ -7,7 +7,7 @@ import (
 	ledgerv1 "gateway/ledger/v1"
 )
 
-// CreateTransactionRequest is the JSON body for creating a transaction.
+// CreateTransactionRequest — тело JSON для создания расхода.
 type CreateTransactionRequest struct {
 	Amount      float64 `json:"amount"`
 	Category    string  `json:"category"`
@@ -15,7 +15,7 @@ type CreateTransactionRequest struct {
 	Date        string  `json:"date"`
 }
 
-// TransactionResponse is the public JSON view of a ledger transaction.
+// TransactionResponse — публичный JSON-вид расхода.
 type TransactionResponse struct {
 	ID          int     `json:"id"`
 	Amount      float64 `json:"amount"`
@@ -24,13 +24,13 @@ type TransactionResponse struct {
 	Date        string  `json:"date"`
 }
 
-// CreateBudgetRequest is the JSON body for creating or updating a budget.
+// CreateBudgetRequest — тело JSON для создания или обновления бюджета.
 type CreateBudgetRequest struct {
 	Category string  `json:"category"`
 	Limit    float64 `json:"limit"`
 }
 
-// BudgetResponse is the public JSON view of a ledger budget.
+// BudgetResponse — публичный JSON-вид бюджета.
 type BudgetResponse struct {
 	Category string  `json:"category"`
 	Limit    float64 `json:"limit"`
@@ -51,7 +51,7 @@ type BulkImportError struct {
 }
 
 // ToProto проверяет дату и собирает gRPC-запрос.
-// Date is accepted as YYYY-MM-DD.
+// Дата принимается в формате YYYY-MM-DD.
 func (r CreateTransactionRequest) ToProto() (*ledgerv1.CreateTransactionRequest, error) {
 	if r.Date == "" {
 		return nil, errors.New("transaction date is required")
@@ -67,7 +67,7 @@ func (r CreateTransactionRequest) ToProto() (*ledgerv1.CreateTransactionRequest,
 	}, nil
 }
 
-// TransactionToResponse maps a ledger transaction onto the HTTP response.
+// TransactionToResponse переводит расход из gRPC в HTTP-ответ.
 func TransactionToResponse(tx *ledgerv1.Transaction) TransactionResponse {
 	if tx == nil {
 		return TransactionResponse{}
@@ -89,7 +89,7 @@ func (r CreateBudgetRequest) ToProto() *ledgerv1.CreateBudgetRequest {
 	}
 }
 
-// BudgetToResponse maps a ledger budget onto the HTTP response.
+// BudgetToResponse переводит бюджет из gRPC в HTTP-ответ.
 func BudgetToResponse(b *ledgerv1.Budget) BudgetResponse {
 	if b == nil {
 		return BudgetResponse{}
