@@ -1,0 +1,35 @@
+info:
+  name: Трата
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/transactions"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 10,
+        "category": "bruno",
+        "description": "проверка из Bruno",
+        "date": "2025-12-09"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("трата записана", function () {
+          expect(res.status).to.equal(201);
+          expect(res.body.amount).to.equal(10);
+          expect(res.body.category).to.equal("bruno");
+          expect(res.body.date).to.equal("2025-12-09");
+        });
+
+settings:
+  encodeUrl: true

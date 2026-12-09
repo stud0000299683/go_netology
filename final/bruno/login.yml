@@ -1,0 +1,35 @@
+info:
+  name: Вход
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/login"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{email}}",
+        "password": "{{password}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("вход выдаёт токен", function () {
+          expect(res.status).to.equal(200);
+          expect(res.body.token).to.be.a("string").and.not.empty;
+        });
+    - type: after-response
+      code: |-
+        if (res.body && res.body.token) {
+          bru.setVar("token", res.body.token);
+        }
+
+settings:
+  encodeUrl: true

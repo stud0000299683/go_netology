@@ -1,0 +1,30 @@
+info:
+  name: Импорт CSV
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/transactions/import"
+  headers:
+    - name: Content-Type
+      value: text/csv
+  body:
+    type: text
+    data: |-
+      amount,category,description,date
+      12,bruno,из csv,2025-12-09
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("строка CSV принята", function () {
+          expect(res.status).to.equal(200);
+          expect(res.body.accepted).to.equal(1);
+          expect(res.body.rejected).to.equal(0);
+        });
+
+settings:
+  encodeUrl: true

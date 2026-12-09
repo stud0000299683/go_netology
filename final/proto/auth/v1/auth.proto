@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package auth.v1;
+
+option go_package = "auth/v1;authv1";
+
+// AuthService выдаёт JWT. Пароль по сети ходит только в этих двух вызовах.
+service AuthService {
+  rpc Register(Credentials) returns (TokenResponse);
+  rpc Login(Credentials) returns (TokenResponse);
+}
+
+message Credentials {
+  string email = 1;
+  string password = 2;
+}
+
+message TokenResponse {
+  string token = 1;
+}

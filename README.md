@@ -1,5 +1,7 @@
 # go_netology
 
+Итоговый проект «Система аналитики личных трат» лежит в каталоге [final](final/README.md): Auth, Ledger, Gateway, JWT и Google Таблица.
+
 Homework 12: Ledger слушает gRPC, Gateway ходит в него как клиент. Домен, репозитории и наружные HTTP-контракты те же, что в задании 11. Задания 2–11 лежат в папках `homework2`–`homework11`.
 
 Нужен Go 1.26 или новее, Docker Compose, GNU Make и [Goose](https://github.com/pressly/goose). Для `make proto` ещё нужен `protoc` и плагины `protoc-gen-go`, `protoc-gen-go-grpc`.

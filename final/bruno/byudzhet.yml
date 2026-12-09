@@ -1,0 +1,32 @@
+info:
+  name: Бюджет
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/budgets"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "category": "bruno",
+        "limit": 1000
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("бюджет сохранён", function () {
+          expect(res.status).to.equal(201);
+          expect(res.body.category).to.equal("bruno");
+          expect(res.body.limit).to.equal(1000);
+        });
+
+settings:
+  encodeUrl: true
